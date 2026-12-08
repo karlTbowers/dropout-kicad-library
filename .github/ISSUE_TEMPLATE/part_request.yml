@@ -49,6 +49,7 @@ body:
         - DropOut_Inductor
         - DropOut_Thermistor
         - DropOut_Protection
+        - DropOut_LED
         - DropOut_Timing
         - DropOut_Connector
         - Other (explain below)

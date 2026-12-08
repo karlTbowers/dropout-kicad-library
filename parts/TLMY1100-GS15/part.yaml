@@ -1,0 +1,33 @@
+# Symbol definition for scripts/symbolgen.py. Regenerate with:
+#   python3 scripts/symbolgen.py parts/TLMY1100-GS15/part.yaml
+# Vishay TLMY1100: standard 0603 SMD LED, yellow, AlInGaP (data sheet doc 83173 rev. 3.7, 23-Jul-2026).
+# Code (parts table p. 1): TLMY1100-GS15; GS15 = 8 mm tape, 5000 on one reel (p. 10). Brightness and
+# wavelength groups cannot be ordered singly (p. 3).
+# p. 2-3: dominant wavelength 580/589/595 nm, peak 591 nm, 50 min / 80 typ mcd at 20 mA, VF 1.8/2.1/2.4 V at
+# 20 mA, +/-80° half-intensity angle; absolute maximum IF 30 mA (Tamb <= 80 °C), VR 12 V, 90 mW, Tj 120 °C,
+# RthJA 480 K/W on pads > 5 mm², ESD 2 kV HBM.
+# Temperature: Tamb -40 to +105 °C (p. 2), "AEC-Q102 qualified" (p. 1). This is NOT a +125 °C part and
+# AEC-Q102 names no Grade 1 here: a board whose rule is +125 °C for every part (Node60) takes it only
+# as an accepted exception (user, 2026-12-08: bring-up indicator, the firmware status LED).
+# Polarity (p. 12, package drawing 6.541-5056.01-4, bottom view with the diode symbol): terminals A and
+# C on the underside, one at each end. Pin 1 = K (cathode, C), pin 2 = A, as KiCad's Device:LED; the
+# footprint's pad 1 is the C terminal. p. 11 (tape) shows the same C / A polarity.
+# Observed 2026-12-08: DigiKey 18,533 in stock, Mouser 67,091; Newark carries it. Active.
+library: DropOut_LED
+name: TLMY1100-GS15
+style: led
+pins: pins.csv
+fields:
+  Reference: D
+  Value: TLMY1100-GS15
+  Footprint: DropOut_LED_SMD:LED_Vishay_TLMx1100_0603_1608Metric
+  Datasheet: https://www.vishay.com/docs/83173/tlmx1100.pdf
+  Description: Vishay TLMY1100 yellow LED, 589 nm dominant, 80 mcd typ at 20 mA, VF 2.1 V typ (1.8 to 2.4 V), 30 mA max, AlInGaP, 0603 (1.6 x 0.8 x 0.6 mm), AEC-Q102, -40 to +105 °C
+  ki_keywords: LED yellow 0603 indicator AlInGaP AEC-Q102 Vishay
+  ki_fp_filters: LED*Vishay*TLMx1100*
+  Manufacturer: Vishay
+  MPN: TLMY1100-GS15
+  DigiKey_PN: 751-TLMY1100-GS15CT-ND
+  Mouser_PN: 78-TLMY1100-GS15
+  Temperature_Grade: -40 to +105 °C, AEC-Q102 (below +125 °C)
+  Notes: "Rated only to +105 °C ambient (Tj 120 °C): below the +125 °C of an AEC Grade 1 board; use where that is accepted. IF 30 mA maximum up to 80 °C ambient, derated above (data sheet Fig. 1). Pin 1 = cathode (K), pin 2 = anode (A). Solder joints form under the part only, no visible fillet (data sheet p. 12). Moisture sensitivity: JEDEC level 2."

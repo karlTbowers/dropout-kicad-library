@@ -53,6 +53,13 @@ debug-headers:
   groups:
     - Samtec FTSH 2×05, 1.27 mm
 
+pin-headers:
+  title: Pin headers and shunts
+  intro: .100" (2.54 mm) surface-mount post headers and the shunts that fit on their posts.
+  groups:
+    - Samtec TSM 2-row, 2.54 mm
+    - Samtec SNT shunts
+
 busbars:
   title: Busbars
   intro: Copper bars cut and drilled in house that join power terminals, each with a dimensioned drawing; each is a two-pin net-tie part, so the schematic shows it and it has a BOM line.

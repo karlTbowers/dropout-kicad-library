@@ -1,0 +1,47 @@
+# Symbol definition for scripts/symbolgen.py. Regenerate with:
+#   python3 scripts/symbolgen.py parts/TSM-104-01-L-DV/part.yaml
+# Samtec TSM .100" (2.54 mm) surface-mount .025" square post header, 2x04, vertical (catalog page
+# F-226; series print TSM-1XX-XX-XXX-XX-X-XXX-X rev. DR). Code: 04 pins per row, -01 lead style
+# (.230" / 5.84 mm post above the insulator), -L 10 µin gold on post / matte tin on tail, -DV double
+# row vertical, no other option (no alignment pin, locking clip or pick-and-place pad); tubes.
+# Operating range (catalog F-226): -55 to +125 °C with gold, -55 to +105 °C with tin plating; -L has
+# the gold contact area (the catalog does not single out gold post / tin tail). Not AEC qualified.
+# Print rev. DR, Fig. 1 and Table 1: body 5.08 wide x 4 x 2.54 long x 2.54 high, its underside
+# 1.27 +/-0.25 above the board, posts 0.64 square with tips 9.65 mm above the board, tails 7.70 max
+# tip to tip; -DV coplanarity 0.10 mm (02-05 positions).
+# Numbering as Samtec's prints: odd pins in one row, even in the other, 01 and 02 at the same end
+# (series print Fig. 1 top view; TSM-DV-FOOTPRINT rev. F Fig. 1), as KiCad's
+# Connector_Generic:Conn_02x04_Odd_Even. The header is symmetric: pin 1 is where the board marks it.
+# Search candidate, NOT selected for Node60's console / force-on header (2026-12-08): it is smaller, but a
+# row has only four posts, so a 6-position .100" cable socket (FTDI TTL-232R style) does not plug on. The
+# 2x06 TSM-106-01-L-DV was chosen. Kept in the library as every search candidate is (add-part step 1).
+# Observed 2026-12-08: DigiKey 13,104 in stock (tube), Mouser 19,333; Newark carries it. Active.
+library: DropOut_Connector
+name: TSM-104-01-L-DV
+pins: pins.csv
+fields:
+  Reference: J
+  Value: TSM-104-01-L-DV
+  Footprint: DropOut_Connector_Samtec:Samtec_TSM-104-01-x-DV_2x04_P2.54mm_Vertical_SMD
+  Datasheet: https://suddendocs.samtec.com/catalog_english/tsm.pdf
+  Description: Samtec TSM post header, 2x04, 2.54 mm pitch, vertical SMD, 0.64 mm square posts 5.84 mm above the insulator, 10 µin gold on post, matte tin tail, -55 to +125 °C
+  ki_keywords: connector header 2x04 2.54mm SMD Samtec TSM post strip
+  ki_fp_filters: Samtec*TSM?104*DV*
+  Manufacturer: Samtec
+  MPN: TSM-104-01-L-DV
+  DigiKey_PN: SAM10792-ND
+  Mouser_PN: 200-TSM10401LDV
+  Temperature_Grade: -55 to +125 °C (not AEC qualified)
+  Notes: "Post tips 9.65 mm above the board (1.27 standoff + 2.54 insulator + 5.84 post; series print rev. DR). Not polarised or keyed: pin 1 is marked on the board only. Land pattern and 0.15 mm stencil per Samtec TSM-DV-FOOTPRINT rev. F. Mates SSW, BCS and SSM sockets, IDSS/IDSD cable assemblies and SNT shunts (catalog F-226); 4.7 A per pin with SSW, two positions powered."
+catalog:
+  family: pin-headers
+  group: Samtec TSM 2-row, 2.54 mm
+  attributes:
+    Positions: 2 × 4
+    Pitch: 2.54 mm
+    Mounting: Vertical SMD
+    Post: 0.64 mm square, 5.84 mm
+    Plating: 10 µin gold on post, matte tin tail
+    Keying: 'No'
+    Packaging: Tube
+  mates_with: [SNT-100-BK-G]

@@ -36,6 +36,7 @@ Planned categories (created as the first part in each one is added). Microcontro
 | `DropOut_Inductor` | Inductors, ferrite beads, and common mode chokes |
 | `DropOut_Thermistor` | NTC and PTC thermistors |
 | `DropOut_Protection` | TVS, ESD, fuses |
+| `DropOut_LED` | LEDs (named after KiCad's `LED`) |
 | `DropOut_Timing` | Oscillators, crystals |
 | `DropOut_Connector` | Connectors and headers |
 | `DropOut_Relay` | Relays (named after KiCad's `Relay`) |
@@ -46,6 +47,7 @@ Planned categories (created as the first part in each one is added). Microcontro
 | `DropOut_Connector_TE-Connectivity` | Footprints and 3D models for TE Connectivity connectors (incl. DEUTSCH), named after KiCad's `Connector_TE-Connectivity` |
 | `DropOut_TerminalBlock_Wuerth` | Footprints and 3D models for Würth terminals (REDCUBE power terminals), named after KiCad's `TerminalBlock_Wuerth` |
 | `DropOut_Diode_SMD` | Footprints and 3D models for SMD diode packages (DO-218, DO-214, SOD...) |
+| `DropOut_LED_SMD` | Footprints and 3D models for SMD LEDs, named after KiCad's `LED_SMD` |
 | `DropOut_Capacitor_SMD` | Footprints and 3D models for MLCCs (one per size code, shared by every DropOut MLCC of that size) |
 | `DropOut_Inductor_SMD` | Footprints and 3D models for SMD inductors and common mode chokes |
 | `DropOut_Package_BGA` | Footprints and 3D models for ball grid array packages (footprint libraries follow KLC package-type naming) |
