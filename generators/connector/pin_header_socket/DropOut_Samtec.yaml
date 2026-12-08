@@ -43,3 +43,52 @@ Samtec-FTSH-01-DV_Vertical_SMD:
     width:  0.74
     offset: 1.4         # (6.86 - 1.27 - 2.79) / 2
   datasheet: https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xxx-dv-xxx-footprint.pdf
+
+# Samtec TSM-1xx-01-x-DV (.100"/2.54 mm surface-mount post header, double row, vertical). Land
+# pattern from Samtec "Recommended PCB layout for TSM (double vertical)" (TSM-DV-FOOTPRINT)
+# rev. F (2015-07-16), Fig. 1: pads .050 x .145 (1.27 x 3.68 mm) on a 2.54 mm pitch, .050
+# (1.27 mm) between the two rows' inner pad ends -> pad centres 4.95 mm apart, 8.63 mm over
+# both rows; all symmetric about the centre lines. Fig. 2 (stencil, .006"/0.15 mm) is the same
+# apertures. The Ø1.73 / Ø1.19 holes are for the -A / -LC options only (not used here).
+# Options -L/-F/-T (plating) and the post length (lead style) do not change the pattern.
+# Body and terminals from the series print TSM-1XX-XX-XXX-XX-X-XXX-X rev. DR, Fig. 1 and
+# Table 1 (-01, -DV): body .200 (5.08) wide, No. of pos x 2.54 (+0/-0.38) long, .100 (2.54)
+# high, its underside .050 +/-.010 (1.27 +/-0.25) above the board; .025 (0.64) square posts,
+# "B" .230 (5.84) above the body (post tips 9.65 mm above the board); tails "C" .303 (7.70)
+# max tip to tip.
+# Numbering: the print's top view has 01 and 03 in one row and 02 opposite 01 in the other;
+# the footprint print marks 01 and 02 on the two pads of one end column. The generator draws
+# the rows vertical (KiCad's pin-header convention) with 1 top-left, 2 to its right and odd
+# numbers down the left row: the footprint print's view turned 90 deg, not mirrored. The
+# part itself is symmetric (no polarisation without the -A, -LC or polarised options).
+Samtec-TSM-01-DV_Vertical_SMD:
+  lib_format: 'Connector_Samtec'
+  class_name: PinHeader
+  class_descr: Samtec TSM post header
+  footpr_format: "Samtec_TSM-1{pos_count:02}-01-x-DV_{row_count}x{pos_count:02}_P{pin_pitch:03.2f}mm_Vertical_SMD"
+  descr_format: 'surface-mounted straight {class_descr}, {row_count}x{pos_count:02}, {pin_pitch:03.2f}mm pitch, -01 lead style (5.84mm post), land pattern per Samtec TSM-DV-FOOTPRINT rev. F, https://suddendocs.samtec.com/prints/tsm-dv-footprint.pdf'
+  tags_base: '{mount_text} {class_descr} TSM {mount_type} {row_count}x{pos_count:02} {pin_pitch:03.2f}mm Samtec'
+  mount_type: SMD
+  mount_text: Surface mounted
+  orientation: Vertical
+  pin_pitch: 2.54
+  pin1_left: True
+  row_count: 2
+  pos_range:
+    list: [4, 6]
+  body:
+    width:  5.08
+    height: 2.54
+    offset: 0.0
+    overlength: 0.0
+  pins:
+    width:  0.64
+    drill:  0.0
+    offset: 0.0
+    length: 5.84
+    smd_length: 2.58    # (7.70 tails tip to tip, max - 2.54) / 2
+  pads:
+    length: 3.68
+    width:  1.27
+    offset: 1.205       # (8.63 - 2.54 - 3.68) / 2
+  datasheet: https://suddendocs.samtec.com/prints/tsm-dv-footprint.pdf

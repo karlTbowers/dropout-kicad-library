@@ -516,6 +516,36 @@ def style_inductor(pins):
     return vertical_two_pin(pins, g, G / 2)
 
 
+def style_led(pins):
+    """LED drawn as KiCad's Device:LED: cathode (bar) on the left, anode on the right, two arrows
+    leaving below; 100 mil pins ending 150 mil from the origin. The L pin is the cathode and the
+    R pin the anode (KiCad's stock numbering: pin 1 = K, pin 2 = A)."""
+    left = [p for p in pins if p["side"] == "L"]
+    right = [p for p in pins if p["side"] == "R"]
+    if len(pins) != 2 or len(left) != 1 or len(right) != 1:
+        sys.exit("symbolgen: led needs exactly one L pin (cathode) and one R pin (anode)")
+    if left[0]["name"] != "K" or right[0]["name"] != "A":
+        sys.exit("symbolgen: led pins must be named K (side L) and A (side R)")
+    g = [poly([(-3.048, -0.762), (-4.572, -2.286), (-3.81, -2.286), (-4.572, -2.286), (-4.572, -1.524)], width=0),
+         poly([(-1.778, -0.762), (-3.302, -2.286), (-2.54, -2.286), (-3.302, -2.286), (-3.302, -1.524)], width=0),
+         poly([(-1.27, 0), (1.27, 0)], width=0),
+         poly([(-1.27, -1.27), (-1.27, 1.27)]),
+         poly([(1.27, -1.27), (1.27, 1.27), (-1.27, 0), (1.27, -1.27)])]
+    out = g + [pin_sexpr(left[0], -1.5 * G, 0, 0, length=G), pin_sexpr(right[0], 1.5 * G, 0, 180, length=G)]
+    return out, G / 2, G            # Value goes below the arrows
+
+
+def style_jumper_2_bridged(pins):
+    """Two-position shunt drawn as KiCad's Jumper:Jumper_2_Bridged: two posts joined by a bridge,
+    pin A on the left and pin B on the right. The symbol joins nothing in the netlist: wired
+    between two nets it shows where the shunt goes."""
+    g = [f"\t\t\t(circle (center {x} 0) (radius 0.508)\n"
+         f"\t\t\t\t(stroke (width 0) (type default)) (fill (type none)))" for x in (-2.032, 2.032)]
+    g.append(arc((-1.524, 0.254), (0, 0.762), (1.524, 0.254), width=0))
+    out, _, _ = two_pin(pins, g)
+    return out, G / 2, G / 2
+
+
 def style_testpoint(pins):
     """One-pin test point drawn as KiCad's Connector:TestPoint: a circle above a pin pointing down
     to its connection point at the origin."""
@@ -548,7 +578,8 @@ STYLES = {"tvs_bidirectional": style_tvs_bidirectional, "crystal_gnd24": style_c
           "resistor": style_resistor, "resistor_shunt_4pin": style_resistor_shunt_4pin, "nmos": style_nmos,
           "thermistor_ntc": style_thermistor_ntc, "capacitor": style_capacitor,
           "capacitor_polarized": style_capacitor_polarized,
-          "nmos_pmos": style_nmos_pmos, "relay_dpdt_latching": style_relay_dpdt_latching}
+          "nmos_pmos": style_nmos_pmos, "relay_dpdt_latching": style_relay_dpdt_latching,
+          "led": style_led, "jumper_2_bridged": style_jumper_2_bridged}
 # Reference and Value beside the body, left-justified, for the narrow vertical styles (as
 # KiCad's Device:C; a long MPN Value would not fit inside Device:R's body)
 STYLE_FIELDS = {"inductor": {"Reference": (2.54, 1.27), "Value": (2.54, -1.27)},
@@ -565,7 +596,7 @@ STYLE_FIELD_Y = {"testpoint": {"Reference": 6.858, "Value": 5.08},
 # about pin 1 / pin 2 can be answered from the schematic)
 STYLE_SHOW_NUMBERS = {"crystal_gnd24", "crystal_nc24", "cmc_4pin", "resistor_shunt_4pin", "nmos", "nmos_pmos",
                       "relay_dpdt_latching", "resistor", "capacitor", "capacitor_polarized", "inductor", "thermistor_ntc",
-                      "net_tie"}
+                      "net_tie", "led"}
 
 
 def build_symbol(part, pins):
