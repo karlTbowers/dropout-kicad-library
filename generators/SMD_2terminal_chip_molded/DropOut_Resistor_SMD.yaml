@@ -12,20 +12,23 @@ R_0402:
     code_metric: "1005"
     # Yageo AC (PYu-AC_51 V.11 Table 1): L 1.00+/-0.05, W 0.50+/-0.05, I2 0.25+/-0.10
     # Panasonic ERJ-2G/2R (AOA0000C301, C304): L 1.00+/-0.05, W 0.50+/-0.05, b 0.25+/-0.05
-    # Susumu RG1005 (catalog partition 01): L 1.0+/-0.05, W 0.50+/-0.05, b 0.25+/-0.05: inside the envelope, so
-    # the footprint (and its size_info text) is unchanged. Vishay TNPW0402 e3 and Stackpole RNCF0402 (bottom
-    # termination 0.2+/-0.10) and Panasonic ERA-2A (L 1.00+/-0.10, W 0.50 +0.10/-0.05) are not: adding one of
-    # them moves the pads (tried 2026-12-09: 0.005 to 0.01 mm outward, 0.59 x 0.6 -> 0.58 x 0.6 or 0.59 x 0.64).
+    # Susumu RG1005 (catalog partition 01): L 1.0+/-0.05, W 0.50+/-0.05, b 0.25+/-0.05
+    # Vishay TNPW0402 e3 (28758): L 1.0+/-0.05, W 0.5+/-0.05, Tt/Tb 0.2+/-0.10
+    # Stackpole RNCF0402 (SEI-RNCF): L 1.00+/-0.05, W 0.50+/-0.05, bottom termination 0.20+/-0.10
+    # Panasonic ERA-2A (AOA0000C307): L 1.00+/-0.10, W 0.50 +0.10/-0.05, b 0.25+/-0.10
+    # Until 2026-12-09 the envelope was L 0.95-1.05, W 0.45-0.55, termination 0.15-0.35 (Yageo AC, Panasonic
+    # ERJ-2 and Susumu RG1005 only): pads 0.59 x 0.60 at +/-0.455, courtyard 1.80 x 0.90. The three thin-film
+    # parts added that day widened it: pads 0.59 x 0.64 at +/-0.465, courtyard 1.82 x 0.94.
     body_length:
-        minimum: 0.95
-        maximum: 1.05
+        minimum: 0.90
+        maximum: 1.10
     body_width:
         minimum: 0.45
-        maximum: 0.55
+        maximum: 0.60
     terminal_length:
-        minimum: 0.15
+        minimum: 0.10
         maximum: 0.35
-    size_info: '(Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)'
+    size_info: '(Body size source: envelope of Yageo AC0402, Panasonic ERJ-2G/ERJ-2R/ERA-2A, Susumu RG1005, Vishay TNPW0402 and Stackpole RNCF0402 datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)'
     ipc_reference: "ipc_spec_smaller_0603"
 
 R_0603:
