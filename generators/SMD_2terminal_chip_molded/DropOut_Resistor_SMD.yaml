@@ -12,6 +12,10 @@ R_0402:
     code_metric: "1005"
     # Yageo AC (PYu-AC_51 V.11 Table 1): L 1.00+/-0.05, W 0.50+/-0.05, I2 0.25+/-0.10
     # Panasonic ERJ-2G/2R (AOA0000C301, C304): L 1.00+/-0.05, W 0.50+/-0.05, b 0.25+/-0.05
+    # Susumu RG1005 (catalog partition 01): L 1.0+/-0.05, W 0.50+/-0.05, b 0.25+/-0.05: inside the envelope, so
+    # the footprint (and its size_info text) is unchanged. Vishay TNPW0402 e3 and Stackpole RNCF0402 (bottom
+    # termination 0.2+/-0.10) and Panasonic ERA-2A (L 1.00+/-0.10, W 0.50 +0.10/-0.05) are not: adding one of
+    # them moves the pads (tried 2026-12-09: 0.005 to 0.01 mm outward, 0.59 x 0.6 -> 0.58 x 0.6 or 0.59 x 0.64).
     body_length:
         minimum: 0.95
         maximum: 1.05
