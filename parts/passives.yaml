@@ -90,7 +90,8 @@ families:
     grade: AEC-Q200
     temperature: -55 to +155 °C
     datasheet: https://www.susumu.co.jp/dl/?filename=n_catalog_partition01_en.pdf&type=application/pdf
-    source: Susumu RG series catalog (partition 01), ratings table (RG1608, TCR code P = ±25 ppm/K) and dimensions
+    source: Susumu RG series catalog (partition 01), ratings table (RG1005 and RG1608, TCR code P = ±25 ppm/K) and
+      dimensions
     keywords: resistor thin film precision automotive
   panasonic_era:
     kind: R
@@ -911,6 +912,22 @@ parts:
   observed:
     digikey: RG16P10.0KBCT-ND 584858 in stock, $0.11 @1, $0.0561 @1k (2026-10-22)
     mouser: 754-RG1608P-103-B-T5 147701 in stock, $0.11 @1, $0.057 @1k (2026-10-23)
+- mpn: RG1005P-1242-B-T5
+  family: susumu_rg
+  value: 12.4k
+  size: '0402'
+  tolerance: ±0.1%
+  tcr: ±25 ppm/K
+  power: 1/16 W
+  voltage: 75 V
+  line: 0.1 % 25 ppm thin film 0402 (Node60 R501, LAN8670 RBIAS, 2026-12-09)
+  notes: 'Precision part: not substitutable (0.1 %, ±25 ppm/K thin film). Chosen for a bias resistor that must stay
+    within ±1 % over -40 to +125 °C (Microchip LAN8670 RBIAS).'
+  digikey: RG10P12.4KBCT-ND
+  mouser: 754-RG1005P-1242-BT5
+  observed:
+    digikey: RG10P12.4KBCT-ND 166144 in stock, $0.17 @1 (2026-12-09)
+    mouser: 754-RG1005P-1242-BT5 0 in stock (lead time 140 days), $0.17 @1, $0.096 @1k (2026-12-09)
 - mpn: ERA-3AEB6980V
   family: panasonic_era
   value: 698R
