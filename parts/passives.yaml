@@ -101,7 +101,8 @@ families:
     grade: AEC-Q200
     temperature: -55 to +155 °C
     datasheet: https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf
-    source: Panasonic Metal Film (Thin Film) Chip Resistors ERA A type AOA0000C307, ratings (ERA3AEB) and dimensions
+    source: Panasonic Metal Film (Thin Film) Chip Resistors ERA A type AOA0000C307, ratings (ERA2AEB, ERA3AEB) and
+      dimensions
     keywords: resistor thin film precision automotive
   stackpole_rncf:
     kind: R
@@ -928,6 +929,55 @@ parts:
   observed:
     digikey: RG10P12.4KBCT-ND 166144 in stock, $0.17 @1 (2026-12-09)
     mouser: 754-RG1005P-1242-BT5 0 in stock (lead time 140 days), $0.17 @1, $0.096 @1k (2026-12-09)
+- mpn: TNPW040212K4BEED
+  family: vishay_tnpw
+  value: 12.4k
+  size: '0402'
+  tolerance: ±0.1%
+  tcr: ±25 ppm/K
+  power: 0.07 W
+  voltage: 75 V
+  line: 0.1 % 25 ppm thin film 0402 (Node60 R501, LAN8670 RBIAS, 2026-12-09)
+  notes: 'Precision part: not substitutable (0.1 %, ±25 ppm/K thin film). Alternative to RG1005P-1242-B-T5 for a bias
+    resistor that must stay within ±1 % over -40 to +125 °C (Microchip LAN8670 RBIAS).'
+  digikey: TNP12.4KDACT-ND
+  mouser: 71-TNPW040212K4BEED
+  observed:
+    digikey: TNP12.4KDACT-ND 27331 in stock, $0.26 @1, $0.1597 @500 (2026-12-09)
+    mouser: 71-TNPW040212K4BEED 13766 in stock, $0.26 @1, $0.229 @1k (2026-12-09)
+- mpn: RNCF0402BTE12K4
+  family: stackpole_rncf
+  value: 12.4k
+  size: '0402'
+  tolerance: ±0.1%
+  tcr: ±25 ppm/K
+  power: 0.1 W
+  voltage: 50 V
+  line: 0.1 % 25 ppm thin film 0402 (Node60 R501, LAN8670 RBIAS, 2026-12-09)
+  notes: 'Precision part: not substitutable (0.1 %, ±25 ppm/K thin film). Alternative to RG1005P-1242-B-T5 for a bias
+    resistor that must stay within ±1 % over -40 to +125 °C (Microchip LAN8670 RBIAS).'
+  digikey: 738-RNCF0402BTE12K4CT-ND
+  mouser: 708-RNCF0402BTE12K4
+  observed:
+    digikey: 738-RNCF0402BTE12K4CT-ND 20417 in stock, $0.11 @1, $0.0619 @500 (2026-12-09)
+    mouser: 708-RNCF0402BTE12K4 0 in stock (lead time 175 days, 19988 on order for 2027-01-04), $0.11 @1 (2026-12-09)
+- mpn: ERA-2AEB1242X
+  family: panasonic_era
+  value: 12.4k
+  size: '0402'
+  tolerance: ±0.1%
+  tcr: ±25 ppm/K
+  power: 0.063 W
+  voltage: 50 V
+  line: 0.1 % 25 ppm thin film 0402 (Node60 R501, LAN8670 RBIAS, 2026-12-09)
+  notes: 'Precision part: not substitutable (0.1 %, ±25 ppm/K thin film). Alternative to RG1005P-1242-B-T5 for a bias
+    resistor that must stay within ±1 % over -40 to +125 °C (Microchip LAN8670 RBIAS). Not chosen for Node60 on
+    2026-12-09: no stock at DigiKey or Mouser.'
+  digikey: P12.4KDCCT-ND
+  mouser: 667-ERA-2AEB1242X
+  observed:
+    digikey: P12.4KDCCT-ND 0 in stock, $0.11 @1, $0.0678 @500 (2026-12-09)
+    mouser: 667-ERA-2AEB1242X 0 in stock (lead time 287 days), $0.49 @1, $0.098 @1k (2026-12-09)
 - mpn: ERA-3AEB6980V
   family: panasonic_era
   value: 698R
