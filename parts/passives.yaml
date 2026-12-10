@@ -495,6 +495,34 @@ parts:
   observed:
     digikey: 2019-RK73Z1JTTDCT-ND 3504325 in stock, price not captured (API daily limit) (2026-10-22)
     mouser: 660-RK73Z1JTTD 37979 in stock, $0.1 @1, $0.004 @1k (2026-10-23)
+- mpn: AC0402FR-0749R9L
+  family: yageo_ac
+  value: 49.9R
+  size: '0402'
+  tolerance: ±1%
+  tcr: ±100 ppm/K
+  power: 1/16 W
+  voltage: 50 V
+  line: 1 % 0402 (Node60 R301, VDDAU_AON ramp filter, 2026-12-09)
+  digikey: YAG3494CT-ND
+  mouser: 603-AC0402FR-0749R9L
+  observed:
+    digikey: YAG3494CT-ND 266068 in stock, $0.1 @1, $0.0071 @1k (2026-12-09)
+    mouser: 603-AC0402FR-0749R9L 240068 in stock, $0.1 @1, $0.007 @1k (2026-12-09)
+- mpn: ERJ-2RKF49R9X
+  family: panasonic_erj_precision
+  value: 49.9R
+  size: '0402'
+  tolerance: ±1%
+  tcr: ±100 ppm/K
+  power: 0.1 W
+  voltage: 50 V
+  line: 1 % 0402 (Node60 R301, VDDAU_AON ramp filter, 2026-12-09)
+  digikey: P49.9LCT-ND
+  mouser: 667-ERJ-2RKF49R9X
+  observed:
+    digikey: P49.9LCT-ND 1332209 in stock, $0.1 @1, $0.0087 @1k (2026-12-09)
+    mouser: 667-ERJ-2RKF49R9X 836052 in stock, $0.1 @1, $0.009 @1k (2026-12-09)
 - mpn: AC0402FR-0712K4L
   family: yageo_ac
   value: 12.4k
