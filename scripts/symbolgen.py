@@ -572,6 +572,15 @@ def style_fiducial(pins):
     return g, 1.27, 1.27
 
 
+def style_mountinghole(pins):
+    """Mounting hole as KiCad's Mechanical:MountingHole: a thick ring and no pins."""
+    if pins:
+        sys.exit("symbolgen: mountinghole has no pins (pins.csv holds the header only)")
+    g = [f"\t\t\t(circle (center 0 0) (radius 1.27)\n"
+         f"\t\t\t\t(stroke (width 1.27) (type default)) (fill (type none)))"]
+    return g, 1.27, 1.27
+
+
 STYLES = {"tvs_bidirectional": style_tvs_bidirectional, "crystal_gnd24": style_crystal_gnd24,
           "crystal_nc24": style_crystal_nc24, "net_tie": style_net_tie, "fiducial": style_fiducial,
           "cmc_4pin": style_cmc_4pin, "inductor": style_inductor, "testpoint": style_testpoint,
@@ -579,7 +588,8 @@ STYLES = {"tvs_bidirectional": style_tvs_bidirectional, "crystal_gnd24": style_c
           "thermistor_ntc": style_thermistor_ntc, "capacitor": style_capacitor,
           "capacitor_polarized": style_capacitor_polarized,
           "nmos_pmos": style_nmos_pmos, "relay_dpdt_latching": style_relay_dpdt_latching,
-          "led": style_led, "jumper_2_bridged": style_jumper_2_bridged}
+          "led": style_led, "jumper_2_bridged": style_jumper_2_bridged,
+          "mountinghole": style_mountinghole}
 # Reference and Value beside the body, left-justified, for the narrow vertical styles (as
 # KiCad's Device:C; a long MPN Value would not fit inside Device:R's body)
 STYLE_FIELDS = {"inductor": {"Reference": (2.54, 1.27), "Value": (2.54, -1.27)},
@@ -590,7 +600,8 @@ STYLE_FIELDS = {"inductor": {"Reference": (2.54, 1.27), "Value": (2.54, -1.27)},
 # Reference and Value positions where the default (above and below the body) doesn't fit:
 # a test point's connection point is at the bottom, so both go above it, as on KiCad's TestPoint
 STYLE_FIELD_Y = {"testpoint": {"Reference": 6.858, "Value": 5.08},
-                 "fiducial": {"Reference": 5.08, "Value": 3.175}}    # as Mechanical:Fiducial
+                 "fiducial": {"Reference": 5.08, "Value": 3.175},     # as Mechanical:Fiducial
+                 "mountinghole": {"Reference": 5.08, "Value": 3.175}} # as Mechanical:MountingHole
 # Pin numbers are shown where the package has more than two terminals (as KiCad's stock symbols),
 # and on two-terminal passives too (the user's decision 2026-10-29, so a netlist or layout question
 # about pin 1 / pin 2 can be answered from the schematic)
