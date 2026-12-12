@@ -127,3 +127,21 @@ exceptions:
       The symbol still carries every DropOut field, is out of the BOM and position files, and
       links its footprint.
     approved: 2026-11-02   # proposed; the user approves it by merging its PR
+
+  - id: mountinghole-pinless
+    rules: [S6.1, S6.2, S7.2]
+    applies: ["DropOut_Mechanical:MountingHole_*"]
+    # Waives only the same messages as fiducial-pinless: the designator-list message (Reference MH),
+    # and the graphic-symbol rules the checker applies to any symbol without pins. dropout-symbol-fields
+    # still covers the DropOut fields; any other S6.2 or S7.2 finding still fails.
+    match: >-
+      ^Component Reference designator not in list of allowed designators$|^Reference field must be INVISIBLE in graphic symbols or power-symbols$|^Graphical symbols have no footprint association \(footprint was set to '[^']+'\)$|^Graphical symbols have no footprint filters$|^Graphical symbols have Reference set to '#SYM'$|^Graphical symbols have a hidden Reference$|^Graphical symbols have a hidden Value$|^Graphical symbols must be 'Excluded from board'$
+    reason: >
+      Mounting holes (e.g. Node60's MH901 and MH902, for stencil locating pins and screws to the
+      case) are drawn as KiCad's own Mechanical:MountingHole: no pins (the hole's pad is
+      unnumbered and joins no net) and a footprint. They take Reference MH, the handbook's
+      designator for a mounting hole (chapter 05); KLC's list has H. The KLC checker treats every
+      pinless symbol as a graphical symbol (a logo), so KiCad's stock mounting hole fails the same
+      graphic-symbol rules. The symbol still carries every DropOut field, is out of the BOM and
+      position files, and links its footprint.
+    approved: 2026-12-11   # proposed; the user approves it by merging its PR
