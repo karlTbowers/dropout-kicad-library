@@ -71,3 +71,9 @@ fiducials:
   intro: Bare copper marks in a solder-mask opening for the assembly machines' vision system; PCB features with nothing to buy.
   groups:
     - Copper dots
+
+mounting-holes:
+  title: Mounting holes
+  intro: Holes for screws, standoffs and stencil locating pins, with a copper keep-out on the outer layers; PCB features with nothing to buy.
+  groups:
+    - Non-plated holes
