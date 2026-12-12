@@ -1,0 +1,38 @@
+# Symbol definition for scripts/symbolgen.py. Regenerate with:
+#   python3 scripts/symbolgen.py parts/MountingHole_3.2mm_M3_KeepOut_D6.4mm/part.yaml
+# An M3 mounting hole: non-plated 3.2 mm, on no net, with a 6.4 mm copper keep-out on the outer
+# layers for an M3 pan or socket head (ISO 7045 and ISO 14583 heads are 6.0 mm at most), no washer. Used by: no board yet; made with the 7.4 mm part at the user's request (2026-12-11).
+# Footprint: generators/custom/MountingHole.py. Symbol as KiCad's Mechanical:MountingHole: no pins
+# (the hole's pad is unnumbered and joins no net); Reference MH, the handbook's designator for a
+# mounting hole (chapter 05; KiCad's stock symbol uses H).
+#
+# A PCB feature, not a bought part (docs/CONTRIBUTING.md "Parts with nothing to buy"): Manufacturer
+# DropOut, MPN = the symbol name, distributor PNs "-", Datasheet = the generator, excluded from the BOM
+# and from position files (here and in the footprint's attributes).
+library: DropOut_Mechanical
+name: MountingHole_3.2mm_M3_KeepOut_D6.4mm
+style: mountinghole
+in_bom: false
+in_pos_files: false
+pins: pins.csv
+fields:
+  Reference: MH
+  Value: MountingHole_3.2mm_M3_KeepOut_D6.4mm
+  Footprint: DropOut_MountingHole:MountingHole_3.2mm_M3_KeepOut_D6.4mm
+  Datasheet: https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/MountingHole.py
+  Description: "Mounting hole, M3, 3.2 mm non-plated, 6.4 mm copper keep-out on the outer layers; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+  ki_keywords: mounting hole M3 keepout
+  ki_fp_filters: MountingHole?3.2mm?M3?KeepOut?D6.4mm*
+  Manufacturer: DropOut
+  MPN: MountingHole_3.2mm_M3_KeepOut_D6.4mm
+  DigiKey_PN: "-"
+  Mouser_PN: "-"
+  Notes: "PCB hole only; nothing to order. Excluded from BOM and position files."
+catalog:
+  family: mounting-holes
+  group: Non-plated holes
+  attributes:
+    Screw: M3
+    Hole: Ø3.2 mm, non-plated
+    Copper keep-out: Ø6.4 mm, outer layers
+    Mounting: PCB feature, nothing to order

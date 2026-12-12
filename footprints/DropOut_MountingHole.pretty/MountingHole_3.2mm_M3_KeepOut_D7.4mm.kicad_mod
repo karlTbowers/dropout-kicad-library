@@ -1,0 +1,140 @@
+(footprint "MountingHole_3.2mm_M3_KeepOut_D7.4mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Mounting Hole 3.2mm, M3, non-plated, no annular, copper keep-out 7.4mm on the outer layers for an M3 washer (ISO 7089, 7.0 mm) or a 7 mm post; nothing to buy or place, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/MountingHole.py")
+	(tags "mountinghole M3 keepout")
+	(property "Reference" "REF**"
+		(at 0 -4.65 0)
+		(layer "F.SilkS")
+		(uuid "3df3aec4-bd5c-48f9-aeff-afbb303c2157")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "MountingHole_3.2mm_M3_KeepOut_D7.4mm"
+		(at 0 4.65 0)
+		(layer "F.Fab")
+		(uuid "92f0b816-4c8f-47b9-a22f-89763e07163d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5abd7cf9-cdac-4aac-b05d-80e80ac85f36")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "aa66d893-248f-4592-8318-43c0304a83cf")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 3.95 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "90311b4f-ae32-420f-b8da-fcd742787c87")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 3.7 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9bedade1-d533-454f-920d-87093ffa91a5")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "17a58e81-19a3-46aa-a5e0-9bf8d67810e1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(clearance 0.5)
+		(uuid "0874d056-ff3e-4d92-b3fe-9a2214038d5a")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "78c6cf01-69da-46a4-900b-6407da9024d4")
+		(name "MountingHole_3.2mm_M3_KeepOut_D7.4mm_KeepOut")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 3.7035 0) (xy 3.6894 0.3228) (xy 3.6473 0.6431) (xy 3.5773 0.9585) (xy 3.4802 1.2667) (xy 3.3565 1.5652)
+				(xy 3.2073 1.8518) (xy 3.0338 2.1243) (xy 2.8371 2.3806) (xy 2.6188 2.6188) (xy 2.3806 2.8371) (xy 2.1243 3.0338)
+				(xy 1.8518 3.2073) (xy 1.5652 3.3565) (xy 1.2667 3.4802) (xy 0.9585 3.5773) (xy 0.6431 3.6473) (xy 0.3228 3.6894)
+				(xy 0 3.7035) (xy -0.3228 3.6894) (xy -0.6431 3.6473) (xy -0.9585 3.5773) (xy -1.2667 3.4802) (xy -1.5652 3.3565)
+				(xy -1.8518 3.2073) (xy -2.1243 3.0338) (xy -2.3806 2.8371) (xy -2.6188 2.6188) (xy -2.8371 2.3806)
+				(xy -3.0338 2.1243) (xy -3.2073 1.8518) (xy -3.3565 1.5652) (xy -3.4802 1.2667) (xy -3.5773 0.9585)
+				(xy -3.6473 0.6431) (xy -3.6894 0.3228) (xy -3.7035 0) (xy -3.6894 -0.3228) (xy -3.6473 -0.6431)
+				(xy -3.5773 -0.9585) (xy -3.4802 -1.2667) (xy -3.3565 -1.5652) (xy -3.2073 -1.8518) (xy -3.0338 -2.1243)
+				(xy -2.8371 -2.3806) (xy -2.6188 -2.6188) (xy -2.3806 -2.8371) (xy -2.1243 -3.0338) (xy -1.8518 -3.2073)
+				(xy -1.5652 -3.3565) (xy -1.2667 -3.4802) (xy -0.9585 -3.5773) (xy -0.6431 -3.6473) (xy -0.3228 -3.6894)
+				(xy 0 -3.7035) (xy 0.3228 -3.6894) (xy 0.6431 -3.6473) (xy 0.9585 -3.5773) (xy 1.2667 -3.4802) (xy 1.5652 -3.3565)
+				(xy 1.8518 -3.2073) (xy 2.1243 -3.0338) (xy 2.3806 -2.8371) (xy 2.6188 -2.6188) (xy 2.8371 -2.3806)
+				(xy 3.0338 -2.1243) (xy 3.2073 -1.8518) (xy 3.3565 -1.5652) (xy 3.4802 -1.2667) (xy 3.5773 -0.9585)
+				(xy 3.6473 -0.6431) (xy 3.6894 -0.3228)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

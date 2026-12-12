@@ -58,8 +58,9 @@ Planned categories (created as the first part in each one is added). Microcontro
 | `DropOut_Resistor_SMD` | Footprints and 3D models for SMD resistors: chip resistors (one IPC footprint per size code), current-sense shunts with manufacturer land patterns |
 | `DropOut_Relay_SMD` | Footprints and 3D models for SMD relays, named after KiCad's `Relay_SMD` |
 | `DropOut_Busbar` | Busbars cut and drilled in house: 3D models and drawings; each bar is a net-tie part with its symbol and footprint here |
-| `DropOut_Mechanical` | Symbols for mechanical board features (fiducials), named after KiCad's `Mechanical` |
+| `DropOut_Mechanical` | Symbols for mechanical board features (fiducials, mounting holes), named after KiCad's `Mechanical` |
 | `DropOut_Fiducial` | Footprints for fiducials, named after KiCad's `Fiducial` |
+| `DropOut_MountingHole` | Footprints for mounting holes with a copper keep-out, named after KiCad's `MountingHole` |
 | `DropOut_TestPoint` | Footprints and 3D models for test points: bare pads and SMD/THT test loops (as KiCad's stock `TestPoint`) |
 
 ## Using it in a project
